@@ -1,6 +1,6 @@
 HanziLookupJS by Gugray, based on HanziLookup by Jordan Kiang (GPL-3.0).
 https://github.com/gugray/HanziLookupJS/tree/b21124f771ddd91f131e62aa478bc188f6ec78d3
-Unminified worker sources: lookup/hanzi.js and lookup/worker.js.
+Unminified worker sources: lookup/hanzi.js, lookup/shape.js and lookup/worker.js.
 lookup/mmah.json from Make Me a Hanzi, derived from Arphic PL KaitiM GB and Arphic PL UKai (Arphic Public License).
 
 public/lookup/GPL.txt
