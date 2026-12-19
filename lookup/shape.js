@@ -33,6 +33,49 @@ function analyze(strokes) {
   return new HanziLookup.AnalyzedCharacter(strokes.map(s => s.map(([x, y]) => [x * 256, y * 256])));
 }
 
+// HanziLookup's corner detection is sensitive to closely spaced samples.
+// Keep endpoints and bends, and discard samples that only follow a segment.
+function simplifyStroke(stroke, tolerance) {
+  const last = stroke.length - 1;
+  if (last < 2) return stroke;
+  const keep = new Uint8Array(stroke.length);
+  keep[0] = keep[last] = 1;
+  const ranges = [[0, last]];
+  while (ranges.length) {
+    const [start, end] = ranges.pop();
+    const [x, y] = stroke[start];
+    const dx = stroke[end][0] - x, dy = stroke[end][1] - y;
+    const lengthSquared = dx * dx + dy * dy;
+    let maxDistance = tolerance * tolerance;
+    let split = -1;
+    for (let i = start + 1; i < end; i++) {
+      const [px, py] = stroke[i];
+      const ratio = lengthSquared ? ((px - x) * dx + (py - y) * dy) / lengthSquared : 0;
+      const part = Math.max(0, Math.min(1, ratio));
+      const distance = (px - x - part * dx) ** 2 + (py - y - part * dy) ** 2;
+      if (distance > maxDistance) {
+        maxDistance = distance;
+        split = i;
+      }
+    }
+    if (split !== -1) {
+      keep[split] = 1;
+      ranges.push([start, split], [split, end]);
+    }
+  }
+  return stroke.filter((_, index) => keep[index]);
+}
+
+function prepareStrokes(strokes, span) {
+  return strokes.map(stroke => {
+    const [x, y] = stroke[0];
+    if (stroke.some(([px, py]) => px !== x || py !== y)) return simplifyStroke(stroke, span * 0.012);
+    // A tap used as a dot needs a tiny segment for the matcher.
+    const nudge = span * 0.01;
+    return [[x, y], [x + (x + nudge <= 1 ? nudge : -nudge), y]];
+  });
+}
+
 function addExtra(data) {
   const bytes = Array.from(data.substrokes);
   for (const [char, ink] of Object.entries(extraInk)) {
@@ -123,10 +166,12 @@ function makeReader(data) {
     if (pts.length < 2 || strokes.length > 40) return empty;
     const xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]);
     const width = Math.max(...xs) - Math.min(...xs), height = Math.max(...ys) - Math.min(...ys);
-    if (Math.max(width, height) < 0.085 || (strokes.length === 1 && Math.max(width,height) < 0.22)) return empty;
-    const input = analyze(strokes);
+    const span = Math.max(width, height);
+    if (span < 0.085 || (strokes.length === 1 && span < 0.22)) return empty;
+    const prepared = prepareStrokes(strokes, span);
+    const input = analyze(prepared);
     const size = input.subStrokeCount;
-    if (!size || size > 64) return empty;
+    if (!size || size > HanziLookup.MAX_CHARACTER_SUB_STROKE_COUNT) return empty;
     const bytes = [];
     for (const stroke of input.analyzedStrokes) {
       for (const p of stroke.subStrokes) bytes.push(p.direction, p.length, p.centerX * 16 + p.centerY);
