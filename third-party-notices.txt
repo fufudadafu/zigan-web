@@ -1162,3 +1162,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+中華民國教育部（Ministry of Education, R.O.C.）。《成語典》（版本編號：2020_20260929）。
+https://dict.idioms.moe.edu.tw/
+https://creativecommons.org/licenses/by-nd/3.0/tw/
+完整版公眾授權使用說明隨站附在 idiom-license.pdf。
