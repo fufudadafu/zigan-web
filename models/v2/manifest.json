@@ -1,0 +1,142 @@
+{
+  "full": {
+    "bytes": 11849122,
+    "sha256": "63bcfc2d5b382cf90ef5c025bb0c9c59a35f702ff9ec9e3f8be3a1bd6cfc1a59",
+    "parts": [
+      {
+        "name": "full-63bcfc2d5b38-01.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-02.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-03.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-04.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-05.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-06.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-07.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-08.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-09.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-10.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-11.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-12.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-13.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-14.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-15.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "full-63bcfc2d5b38-16.bin",
+        "bytes": 52642
+      }
+    ]
+  },
+  "common": {
+    "bytes": 11823216,
+    "sha256": "cb12fce5d521514813488f9341b9ebeb5d0db884e0d4bd9b622c20d7623d5869",
+    "parts": [
+      {
+        "name": "common-cb12fce5d521-01.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-02.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-03.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-04.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-05.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-06.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-07.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-08.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-09.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-10.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-11.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-12.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-13.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-14.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-15.bin",
+        "bytes": 786432
+      },
+      {
+        "name": "common-cb12fce5d521-16.bin",
+        "bytes": 26736
+      }
+    ]
+  }
+}
