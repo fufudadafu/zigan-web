@@ -1,0 +1,14 @@
+字感 ZIGAN 公開手寫模型
+
+網站使用字感以 AI-FREE 完整資料集訓練的 13,065 字單字辨識模型。公開版本供非商業用途，包含推論用權重、字表及測試指標。
+
+資料來源
+完整資料集由 AI . FREE Team 自南臺科技大學電子系 STUST EECS_Chinese MNIST（總集）改作開發。
+https://scidm.nchc.org.tw/dataset/stusteecs_chinese_mnist
+
+full
+https://github.com/chenkenanalytic/handwritting_data_all/tree/2388ea0be27a3b966994c094e0b7fff0357deea9
+資料集 README 授權說明為 CC BY-NC-SA 4.0。
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+模型由字感訓練並匯出至 ONNX，供消費者在裝置上辨識手寫字。網站公開版本未附原始訓練圖或 PyTorch 訓練進度。
